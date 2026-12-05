@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* DESIGN_SYSTEM.md §3 — semantic tokens. Components must not hard-code colors. */
+:root {
+  --rk-bg: #f8fafc;
+  --rk-surface: #ffffff;
+  --rk-surface-muted: #f1f5f9;
+  --rk-border: #e2e8f0;
+  --rk-text: #0f172a;
+  --rk-text-muted: #64748b;
+  --rk-primary: #2563eb;
+  --rk-primary-hover: #1d4ed8;
+  --rk-success: #15803d;
+  --rk-warning: #b45309;
+  --rk-danger: #b91c1c;
+  --rk-info: #0369a1;
+  --rk-radius-control: 6px;
+  --rk-radius-card: 8px;
+  --rk-radius-dialog: 12px;
+  --rk-sidebar-width: 248px;
+  --rk-topbar-height: 60px;
+}
+
+.dark {
+  --rk-bg: #0b1220;
+  --rk-surface: #111827;
+  --rk-surface-muted: #1f2937;
+  --rk-border: #334155;
+  --rk-text: #f8fafc;
+  --rk-text-muted: #94a3b8;
+  --rk-primary: #60a5fa;
+  --rk-primary-hover: #93c5fd;
+  --rk-success: #4ade80;
+  --rk-warning: #fbbf24;
+  --rk-danger: #f87171;
+  --rk-info: #38bdf8;
+}
+
+:where(html, body, #root) {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--rk-bg);
+  color: var(--rk-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rk-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

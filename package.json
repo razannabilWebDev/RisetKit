@@ -1,0 +1,18 @@
+{
+  "name": "risetkit-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RisetKit web workspace — foundation",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev -w risetkit-web",
+    "build": "npm run build -w risetkit-web",
+    "lint": "npm run lint -w risetkit-web",
+    "typecheck": "npm run typecheck -w risetkit-web",
+    "test": "npm run test -w risetkit-web"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

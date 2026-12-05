@@ -1,0 +1,34 @@
+"""FastAPI application entry point.
+
+Single backend for Web and CLI. All public endpoints live under ``/api/v1``.
+"""
+
+from __future__ import annotations
+
+import logging
+
+from fastapi import FastAPI
+
+from risetkit_api import __version__
+from risetkit_api.middleware import RequestIDMiddleware
+from risetkit_api.routers import health as health_router
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
+
+app = FastAPI(
+    title="RisetKit API",
+    description="Evidence-first research workspace API (foundation milestone).",
+    version=__version__,
+)
+
+app.add_middleware(RequestIDMiddleware)
+app.include_router(health_router.router, prefix="/api/v1")
+
+
+@app.get("/health", include_in_schema=False)
+def root_health() -> dict[str, str]:
+    """Lightweight liveness probe for Docker/load balancers (no DB hit)."""
+    return {"status": "ok", "service": "risetkit-api", "version": __version__}

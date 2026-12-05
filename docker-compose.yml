@@ -23,11 +23,14 @@ services:
       - .env
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-risetkit}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-risetkit}
+      # Inside the container the data volume is always mounted at an absolute
+      # path. The host-side location is the named volume, not a user-supplied path.
+      RISETKIT_DATA_DIR: /app/data
     depends_on:
       db:
         condition: service_healthy
     volumes:
-      - risetkit-data:${RISETKIT_DATA_DIR:-/app/data}
+      - risetkit-data:/app/data
     ports:
       - "${RISETKIT_API_PORT:-8000}:8000"
     healthcheck:
@@ -48,7 +51,7 @@ services:
     ports:
       - "${RISETKIT_WEB_PORT:-3000}:80"
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/"]
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 10s
       timeout: 5s
       retries: 5

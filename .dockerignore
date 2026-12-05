@@ -19,3 +19,4 @@ postgres-data/
 dist/
 build/
 *.md
+!README.md

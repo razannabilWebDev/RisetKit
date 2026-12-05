@@ -1,18 +1,22 @@
 import type { ShellStrings } from "../i18n/en/shell";
 
+export type Section = "projects" | "literature" | "documents" | "matrix" | "settings";
+
 interface SidebarProps {
   strings: ShellStrings;
+  active: Section;
+  onNavigate: (section: Section) => void;
 }
 
-const items = [
+const items: Section[] = [
   "projects",
   "literature",
   "documents",
   "matrix",
   "settings",
-] as const;
+];
 
-export function Sidebar({ strings }: SidebarProps) {
+export function Sidebar({ strings, active, onNavigate }: SidebarProps) {
   return (
     <aside
       aria-label={strings.topbar.workspace}
@@ -34,22 +38,25 @@ export function Sidebar({ strings }: SidebarProps) {
       </div>
       <nav aria-label={strings.topbar.workspace}>
         <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {items.map((key, index) => (
+          {items.map((key) => (
             <li key={key} style={{ marginBottom: 4 }}>
               <button
                 type="button"
-                aria-current={index === 0 ? "page" : undefined}
+                aria-current={key === active ? "page" : undefined}
+                onClick={() => onNavigate(key)}
+                disabled={key !== "projects" && key !== "literature"}
                 style={{
                   width: "100%",
                   textAlign: "left",
                   padding: "8px 12px",
                   borderRadius: "var(--rk-radius-control)",
                   border: "none",
-                  cursor: "pointer",
-                  color: index === 0 ? "var(--rk-primary)" : "var(--rk-text)",
+                  cursor: key === "projects" || key === "literature" ? "pointer" : "not-allowed",
+                  color: key === active ? "var(--rk-primary)" : "var(--rk-text)",
                   background:
-                    index === 0 ? "var(--rk-surface-muted)" : "transparent",
+                    key === active ? "var(--rk-surface-muted)" : "transparent",
                   font: "inherit",
+                  opacity: key === "projects" || key === "literature" ? 1 : 0.5,
                 }}
               >
                 {strings.nav[key]}

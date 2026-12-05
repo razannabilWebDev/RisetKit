@@ -29,11 +29,11 @@ dev = [
 ]
 
 [tool.setuptools]
-package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api" }
+package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api", "risetkit_sources" = "packages/sources/risetkit_sources" }
 
 [tool.setuptools.packages.find]
-where = ["packages/core", "apps/api"]
-include = ["risetkit_core*", "risetkit_api*"]
+where = ["packages/core", "packages/sources", "apps/api"]
+include = ["risetkit_core*", "risetkit_sources*", "risetkit_api*"]
 
 [tool.ruff]
 line-length = 88
@@ -45,6 +45,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 "apps/api/tests/**" = ["ANN201"]
+"apps/api/risetkit_api/routers/**" = ["B008"]
+"apps/api/risetkit_api/dependencies/**" = ["B008"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -8,11 +8,12 @@ RisetKit is an open-source, local-first AI Research Workspace for students and a
 
 ## Development status
 
-**Foundation milestone (Milestone 0) is being implemented.** The app currently
-provides a FastAPI health API, a minimal React shell, PostgreSQL with an
-initial migration, Docker Compose, and automated checks. Literature search,
-PDF processing and AI workflows are deliberately **not implemented yet** — see
-[ROADMAP.md](ROADMAP.md).
+**Milestone 1 is implemented.** The app provides project CRUD, literature
+search via OpenAlex and Crossref, paper saving with conservative DOI/title
+deduplication, a React workspace shell (EN/ID), PostgreSQL with Alembic
+migrations, Docker Compose and automated checks. PDF processing, evidence-grounded
+Q&A, the literature matrix, the CLI and AI providers are deliberately **not
+implemented yet** — see [ROADMAP.md](ROADMAP.md).
 
 ## Quickstart (Docker Compose)
 
@@ -25,6 +26,11 @@ docker compose up --build
 - Web: <http://localhost:3000>
 - API health: <http://localhost:8000/api/v1/health>
 - Liveness probe: <http://localhost:8000/health>
+- Projects: `GET/POST /api/v1/projects`, `GET/PATCH/DELETE /api/v1/projects/{id}`
+- Literature: `GET /api/v1/literature/search?q=...&source=openalex|crossref`
+- Project papers: `GET/POST /api/v1/projects/{id}/papers`, `DELETE .../papers/{paper_id}`
+
+OpenAPI docs are generated at <http://localhost:8000/docs>.
 
 The API container waits for PostgreSQL, applies Alembic migrations, then starts
 Uvicorn. On a fresh checkout, run `docker compose down -v` to reset volumes.
@@ -95,9 +101,13 @@ npm run dev
 
 ## Architecture
 
-- `packages/core/risetkit_core` — framework-free domain, configuration and
-  future application services. This is the shared core used by the API and,
+- `packages/core/risetkit_core` — framework-free domain (`ResearchProject`,
+  `Paper`, `DOI`), application services (projects, paper dedup), repository
+  ports and configuration. This is the shared core used by the API and,
   indirectly (through the REST contract), by the Web UI and future CLI.
+- `packages/sources/risetkit_sources` — OpenAlex and Crossref adapters with a
+  stable `search / get_by_id / normalize` interface. Source-specific HTTP and
+  JSON handling stays inside these adapters; missing metadata stays `null`.
 - `apps/api/risetkit_api` — thin FastAPI routers, typed schemas, middleware
   and database infrastructure. All public endpoints live under `/api/v1`.
 - `apps/web` — React + TypeScript + Tailwind shell using semantic design

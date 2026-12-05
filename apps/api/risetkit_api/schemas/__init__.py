@@ -1,5 +1,27 @@
 """Typed HTTP request/response schemas (Pydantic)."""
 
 from risetkit_api.schemas.health import HealthResponse
+from risetkit_api.schemas.papers import (
+    PaperOut,
+    PaperSaveIn,
+    PaperSaveOut,
+    PaperSearchResult,
+    SearchResponse,
+)
+from risetkit_api.schemas.projects import (
+    ProjectCreateIn,
+    ProjectOut,
+    ProjectUpdateIn,
+)
 
-__all__ = ["HealthResponse"]
+__all__ = [
+    "HealthResponse",
+    "PaperOut",
+    "PaperSaveIn",
+    "PaperSaveOut",
+    "PaperSearchResult",
+    "ProjectCreateIn",
+    "ProjectOut",
+    "ProjectUpdateIn",
+    "SearchResponse",
+]

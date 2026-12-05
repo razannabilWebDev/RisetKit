@@ -23,6 +23,36 @@ interface WelcomeStrings {
   body: string;
 }
 
+interface CommonStrings {
+  loading: string;
+  error: string;
+  comingSoon: string;
+}
+
+interface ProjectStrings {
+  nameLabel: string;
+  namePlaceholder: string;
+  create: string;
+  creating: string;
+  empty: string;
+}
+
+interface LiteratureStrings {
+  searchLabel: string;
+  searchPlaceholder: string;
+  search: string;
+  searching: string;
+  noResults: string;
+  save: string;
+  saved: string;
+  duplicateSaved: string;
+  completeness: string;
+  activeProject: string;
+  selectProjectFirst: string;
+  savedPapers: string;
+  noSavedPapers: string;
+}
+
 /** Structural type: translations may differ in wording but not in keys. */
 export interface ShellStrings {
   appName: string;
@@ -31,6 +61,9 @@ export interface ShellStrings {
   topbar: TopbarStrings;
   health: HealthStrings;
   welcome: WelcomeStrings;
+  common: CommonStrings;
+  projects: ProjectStrings;
+  literature: LiteratureStrings;
 }
 
 export const en: ShellStrings = {
@@ -56,5 +89,32 @@ export const en: ShellStrings = {
   welcome: {
     title: "Your research workspace",
     body: "Create a project to start collecting literature and documents. Research workflows arrive in the next milestones.",
+  },
+  common: {
+    loading: "Loading…",
+    error: "Something went wrong",
+    comingSoon: "This section is not available yet.",
+  },
+  projects: {
+    nameLabel: "Project name",
+    namePlaceholder: "e.g. Literature Review 2026",
+    create: "New project",
+    creating: "Creating…",
+    empty: "No projects yet. Create one to get started.",
+  },
+  literature: {
+    searchLabel: "Search literature",
+    searchPlaceholder: "Enter keywords, e.g. evidence-based learning",
+    search: "Search",
+    searching: "Searching…",
+    noResults: "No results found. Try different keywords.",
+    save: "Save to project",
+    saved: "Paper saved to project.",
+    duplicateSaved: "Likely duplicate — kept the existing paper.",
+    completeness: "Metadata completeness",
+    activeProject: "Active project:",
+    selectProjectFirst: "Open or create a project before saving papers.",
+    savedPapers: "Saved papers",
+    noSavedPapers: "No papers saved in this project yet.",
   },
 };

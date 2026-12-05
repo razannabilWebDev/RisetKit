@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     )
     auth_required: bool = Field(default=True, alias="RISETKIT_AUTH_REQUIRED")
 
+    openalex_api_key: str = Field(default="", alias="OPENALEX_API_KEY")
+    crossref_mailto: str = Field(default="", alias="CROSSREF_MAILTO")
+
     @field_validator("default_locale")
     @classmethod
     def _validate_locale(cls, value: str) -> str:

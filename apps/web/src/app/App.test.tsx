@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 
-const okResponse = {
+const okHealth = {
   status: "ok",
   service: "risetkit-api",
   version: "0.1.0",
@@ -11,24 +11,40 @@ const okResponse = {
   request_id: null,
 };
 
+function mockFetch() {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockImplementation((url: string) => {
+      if (url.includes("/api/v1/health")) {
+        return Promise.resolve({ ok: true, json: async () => okHealth });
+      }
+      if (url.includes("/api/v1/projects")) {
+        return Promise.resolve({ ok: true, json: async () => [] });
+      }
+      return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
+    }),
+  );
+}
+
 describe("RisetKit shell", () => {
-  beforeEach(() => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => okResponse,
-      }),
-    );
-  });
+  beforeEach(mockFetch);
 
   it("renders navigation and the English welcome state", async () => {
     render(<App />);
-    expect(screen.getByText("Projects")).toBeInTheDocument();
-    expect(screen.getByText("Literature Matrix")).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation").querySelector("button")?.textContent,
+    ).toBe("Projects");
+    expect(
+      screen.getAllByRole("button", { name: "Literature Matrix" })[0],
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Your research workspace" }),
     ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.getByText("No projects yet. Create one to get started."),
+      ).toBeInTheDocument();
+    });
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent("API connected");
     });
@@ -39,10 +55,17 @@ describe("RisetKit shell", () => {
     fireEvent.change(screen.getByLabelText("Language"), {
       target: { value: "id" },
     });
-    expect(screen.getByText("Proyek")).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation").querySelector("button")?.textContent,
+    ).toBe("Proyek");
     expect(
       screen.getByRole("heading", { name: "Ruang kerja riset Anda" }),
     ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(
+        screen.getByText("Belum ada proyek. Buat satu untuk mulai."),
+      ).toBeInTheDocument();
+    });
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent("API terhubung");
     });

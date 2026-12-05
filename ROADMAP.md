@@ -5,8 +5,11 @@
 
 ## Product milestones
 
-### Milestone 0 — Project foundation (Week 1)
+### Milestone 0 — Project foundation (Week 1) ✅ Implemented
 **Goal:** reproducible repository and development environment.
+
+**Status:** accepted — Docker Compose stack, health API, React shell, Alembic
+`0001_initial`, CI and tests verified locally (commit `212367e`).
 
 Tasks:
 - Initialize monorepo and Python/Node tooling.
@@ -23,8 +26,13 @@ Acceptance:
 - CI runs backend and frontend checks.
 - No secrets committed.
 
-### Milestone 1 — Projects and literature discovery (Week 2)
+### Milestone 1 — Projects and literature discovery (Week 2) ✅ Implemented
 **Goal:** users can create a project and discover/save papers.
+
+**Status:** implemented — project CRUD, `Paper`/`DOI` core rules, OpenAlex and
+Crossref source adapters (contract-tested with mocked HTTP), conservative DOI/title
+deduplication, Alembic `0002_papers`, project-scoped API, and Web UI for
+search/save. Verified with live OpenAlex search and real PostgreSQL in Docker.
 
 Tasks:
 - Project CRUD.

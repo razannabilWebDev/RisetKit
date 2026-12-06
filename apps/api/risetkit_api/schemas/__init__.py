@@ -1,5 +1,14 @@
 """Typed HTTP request/response schemas (Pydantic)."""
 
+from risetkit_api.schemas.documents import (
+    DocumentChunkOut,
+    DocumentOut,
+    DocumentPageOut,
+    DocumentUploadOut,
+    EvidenceIssueIn,
+    EvidenceOut,
+    JobOut,
+)
 from risetkit_api.schemas.health import HealthResponse
 from risetkit_api.schemas.papers import (
     PaperOut,
@@ -15,7 +24,14 @@ from risetkit_api.schemas.projects import (
 )
 
 __all__ = [
+    "DocumentChunkOut",
+    "DocumentOut",
+    "DocumentPageOut",
+    "DocumentUploadOut",
+    "EvidenceIssueIn",
+    "EvidenceOut",
     "HealthResponse",
+    "JobOut",
     "PaperOut",
     "PaperSaveIn",
     "PaperSaveOut",

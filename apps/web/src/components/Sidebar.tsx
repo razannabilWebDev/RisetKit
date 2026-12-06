@@ -44,19 +44,19 @@ export function Sidebar({ strings, active, onNavigate }: SidebarProps) {
                 type="button"
                 aria-current={key === active ? "page" : undefined}
                 onClick={() => onNavigate(key)}
-                disabled={key !== "projects" && key !== "literature"}
+                disabled={key === "matrix" || key === "settings"}
                 style={{
                   width: "100%",
                   textAlign: "left",
                   padding: "8px 12px",
                   borderRadius: "var(--rk-radius-control)",
                   border: "none",
-                  cursor: key === "projects" || key === "literature" ? "pointer" : "not-allowed",
+                  cursor: key === "matrix" || key === "settings" ? "not-allowed" : "pointer",
                   color: key === active ? "var(--rk-primary)" : "var(--rk-text)",
                   background:
                     key === active ? "var(--rk-surface-muted)" : "transparent",
                   font: "inherit",
-                  opacity: key === "projects" || key === "literature" ? 1 : 0.5,
+                  opacity: key === "matrix" || key === "settings" ? 0.5 : 1,
                 }}
               >
                 {strings.nav[key]}

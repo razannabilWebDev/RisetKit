@@ -18,6 +18,8 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "alembic>=1.13",
     "httpx>=0.27",
+    "pymupdf>=1.24",
+    "python-multipart>=0.0.9",
 ]
 
 [project.optional-dependencies]
@@ -29,11 +31,11 @@ dev = [
 ]
 
 [tool.setuptools]
-package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api", "risetkit_sources" = "packages/sources/risetkit_sources" }
+package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api", "risetkit_sources" = "packages/sources/risetkit_sources", "risetkit_documents" = "packages/documents/risetkit_documents" }
 
 [tool.setuptools.packages.find]
-where = ["packages/core", "packages/sources", "apps/api"]
-include = ["risetkit_core*", "risetkit_sources*", "risetkit_api*"]
+where = ["packages/core", "packages/sources", "packages/documents", "apps/api"]
+include = ["risetkit_core*", "risetkit_sources*", "risetkit_documents*", "risetkit_api*"]
 
 [tool.ruff]
 line-length = 88
@@ -53,6 +55,15 @@ python_version = "3.12"
 strict = true
 ignore_missing_imports = true
 exclude = ["^migrations/"]
+
+# PyMuPDF ships no type stubs; treat its API as Any at this adapter boundary.
+[[tool.mypy.overrides]]
+module = ["pymupdf", "pymupdf.*"]
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+module = ["risetkit_documents.extraction"]
+disable_error_code = ["no-untyped-call", "var-annotated", "arg-type"]
 
 [tool.pytest.ini_options]
 testpaths = ["apps/api/tests"]

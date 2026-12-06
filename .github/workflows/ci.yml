@@ -23,7 +23,7 @@ jobs:
       - name: Format check (ruff)
         run: python -m ruff format --check .
       - name: Type check (mypy)
-        run: python -m mypy apps/api/risetkit_api packages/core/risetkit_core
+        run: python -m mypy apps/api/risetkit_api packages/core/risetkit_core packages/sources/risetkit_sources packages/documents/risetkit_documents
       - name: Unit / API tests
         run: python -m pytest apps/api/tests -v
       - name: Alembic revision check

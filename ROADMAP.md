@@ -49,8 +49,16 @@ Acceptance:
 - User can save and remove a paper.
 - DOI duplicate tests pass.
 
-### Milestone 2 — PDF ingestion and evidence foundation (Weeks 3–4)
+### Milestone 2 — PDF ingestion and evidence foundation (Weeks 3–4) ✅ Implemented
 **Goal:** safely import papers and preserve page-level provenance.
+
+**Status:** implemented — PDF upload validation, local storage, page-aware
+PyMuPDF extraction, bounded chunking, job/status records, evidence issue +
+server-side validation service, Alembic `0003_documents`, project-scoped API and
+Documents UI. Verified with synthetic PDFs through the API: `ready` status,
+page numbers retained, invalid uploads rejected, cross-project access 404,
+evidence quotes must be exact excerpts. Live Docker/Postgres re-run pending because
+Docker Desktop was unavailable during final verification.
 
 Tasks:
 - PDF upload validation.

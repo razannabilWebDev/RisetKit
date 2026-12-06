@@ -29,6 +29,26 @@ interface CommonStrings {
   comingSoon: string;
 }
 
+interface DocumentStrings {
+  title: string;
+  uploadLabel: string;
+  upload: string;
+  uploading: string;
+  empty: string;
+  ready: string;
+  failed: string;
+  processing: string;
+  queued: string;
+  pages: string;
+  chunks: string;
+  viewText: string;
+  hideText: string;
+  delete: string;
+  selectProjectFirst: string;
+  uploaded: string;
+  noText: string;
+}
+
 interface ProjectStrings {
   nameLabel: string;
   namePlaceholder: string;
@@ -62,6 +82,7 @@ export interface ShellStrings {
   health: HealthStrings;
   welcome: WelcomeStrings;
   common: CommonStrings;
+  documents: DocumentStrings;
   projects: ProjectStrings;
   literature: LiteratureStrings;
 }
@@ -94,6 +115,25 @@ export const en: ShellStrings = {
     loading: "Loading…",
     error: "Something went wrong",
     comingSoon: "This section is not available yet.",
+  },
+  documents: {
+    title: "Documents",
+    uploadLabel: "Choose a PDF",
+    upload: "Upload PDF",
+    uploading: "Uploading…",
+    empty: "No documents yet. Upload a text-based PDF to get started.",
+    ready: "Ready",
+    failed: "Failed",
+    processing: "Processing",
+    queued: "Queued",
+    pages: "pages",
+    chunks: "chunks",
+    viewText: "View extracted text",
+    hideText: "Hide extracted text",
+    delete: "Delete document",
+    selectProjectFirst: "Open or create a project before uploading documents.",
+    uploaded: "PDF uploaded and processed.",
+    noText: "No extracted text available.",
   },
   projects: {
     nameLabel: "Project name",

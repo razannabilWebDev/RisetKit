@@ -8,12 +8,13 @@ RisetKit is an open-source, local-first AI Research Workspace for students and a
 
 ## Development status
 
-**Milestone 1 is implemented.** The app provides project CRUD, literature
+**Milestone 2 is implemented.** The app provides project CRUD, literature
 search via OpenAlex and Crossref, paper saving with conservative DOI/title
-deduplication, a React workspace shell (EN/ID), PostgreSQL with Alembic
-migrations, Docker Compose and automated checks. PDF processing, evidence-grounded
-Q&A, the literature matrix, the CLI and AI providers are deliberately **not
-implemented yet** — see [ROADMAP.md](ROADMAP.md).
+deduplication, PDF upload with signature/MIME/size validation, page-aware text
+extraction via PyMuPDF with local storage, bounded chunks, job statuses and
+server-issued evidence references. The React workspace (EN/ID) can browse and
+upload documents. Evidence-grounded Q&A, the literature matrix, the CLI and AI
+providers are deliberately **not implemented yet** — see [ROADMAP.md](ROADMAP.md).
 
 ## Quickstart (Docker Compose)
 
@@ -29,6 +30,11 @@ docker compose up --build
 - Projects: `GET/POST /api/v1/projects`, `GET/PATCH/DELETE /api/v1/projects/{id}`
 - Literature: `GET /api/v1/literature/search?q=...&source=openalex|crossref`
 - Project papers: `GET/POST /api/v1/projects/{id}/papers`, `DELETE .../papers/{paper_id}`
+- Documents: `POST /api/v1/projects/{id}/documents` (multipart PDF),
+  `GET /api/v1/projects/{id}/documents`, `GET /api/v1/documents/{id}?project_id=...`,
+  `GET .../pages`, `GET .../chunks`, `DELETE ...` (all require `project_id`)
+- Jobs: `GET /api/v1/jobs/{id}?project_id=...`
+- Evidence: `POST /api/v1/evidence?project_id=...` (server-issued references only)
 
 OpenAPI docs are generated at <http://localhost:8000/docs>.
 
@@ -108,6 +114,9 @@ npm run dev
 - `packages/sources/risetkit_sources` — OpenAlex and Crossref adapters with a
   stable `search / get_by_id / normalize` interface. Source-specific HTTP and
   JSON handling stays inside these adapters; missing metadata stays `null`.
+- `packages/documents/risetkit_documents` — upload validation (signature, MIME,
+  size, filename), page-aware PyMuPDF extraction, bounded chunking with exact
+  offsets, and local file storage under `RISETKIT_DATA_DIR` (never the web root).
 - `apps/api/risetkit_api` — thin FastAPI routers, typed schemas, middleware
   and database infrastructure. All public endpoints live under `/api/v1`.
 - `apps/web` — React + TypeScript + Tailwind shell using semantic design

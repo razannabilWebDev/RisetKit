@@ -87,7 +87,11 @@ class DocumentRow(Base):
     mime_type: Mapped[str] = mapped_column(String(128))
     size_bytes: Mapped[int] = mapped_column(BigInteger)
     status: Mapped[DocumentStatus] = mapped_column(
-        Enum(DocumentStatus, name="document_status")
+        Enum(
+            DocumentStatus,
+            name="document_status",
+            values_callable=lambda enum: [member.value for member in enum],
+        )
     )
     page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     error_code: Mapped[str | None] = mapped_column(String(128), nullable=True)
@@ -128,7 +132,13 @@ class ResearchJobRow(Base):
         Uuid, ForeignKey("projects.id", ondelete="CASCADE")
     )
     job_type: Mapped[str] = mapped_column(String(64))
-    status: Mapped[JobStatus] = mapped_column(Enum(JobStatus, name="job_status"))
+    status: Mapped[JobStatus] = mapped_column(
+        Enum(
+            JobStatus,
+            name="job_status",
+            values_callable=lambda enum: [member.value for member in enum],
+        )
+    )
     input_json: Mapped[dict[str, object]] = mapped_column(JSON, default=dict)
     result_json: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
     error_code: Mapped[str | None] = mapped_column(String(128), nullable=True)
@@ -153,6 +163,10 @@ class EvidenceRow(Base):
     quote: Mapped[str] = mapped_column(Text)
     source_hash: Mapped[str] = mapped_column(String(64))
     status: Mapped[EvidenceStatus] = mapped_column(
-        Enum(EvidenceStatus, name="evidence_status")
+        Enum(
+            EvidenceStatus,
+            name="evidence_status",
+            values_callable=lambda enum: [member.value for member in enum],
+        )
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

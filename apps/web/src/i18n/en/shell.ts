@@ -30,6 +30,24 @@ interface CommonStrings {
   comingSoon: string;
 }
 
+interface MatrixStrings {
+  title: string;
+  generate: string;
+  generating: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  selectSource: string;
+  noSources: string;
+  empty: string;
+  source: string;
+  edited: string;
+  evidence: string;
+  exportCsv: string;
+  exportMd: string;
+  edit: string;
+  save: string;
+}
+
 interface AssistantStrings {
   title: string;
   questionLabel: string;
@@ -102,6 +120,7 @@ export interface ShellStrings {
   welcome: WelcomeStrings;
   common: CommonStrings;
   assistant: AssistantStrings;
+  matrix: MatrixStrings;
   documents: DocumentStrings;
   projects: ProjectStrings;
   literature: LiteratureStrings;
@@ -136,6 +155,23 @@ export const en: ShellStrings = {
     loading: "Loading…",
     error: "Something went wrong",
     comingSoon: "This section is not available yet.",
+  },
+  matrix: {
+    title: "Literature Matrix",
+    generate: "Generate matrix",
+    generating: "Generating…",
+    nameLabel: "Matrix name",
+    namePlaceholder: "e.g. Method comparison",
+    selectSource: "Select document sources",
+    noSources: "Upload a PDF and issue evidence first.",
+    empty: "No matrix yet. Generate one from your documents.",
+    source: "Source",
+    edited: "edited",
+    evidence: "evidence",
+    exportCsv: "Export CSV",
+    exportMd: "Export Markdown",
+    edit: "Edit",
+    save: "Save",
   },
   assistant: {
     title: "Ask your documents",

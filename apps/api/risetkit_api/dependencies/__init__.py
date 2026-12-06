@@ -9,6 +9,7 @@ from risetkit_api.dependencies.documents import (
     get_evidence_service,
     get_extractor,
 )
+from risetkit_api.dependencies.matrices import get_matrix_service
 from risetkit_api.dependencies.qa import get_provider, get_qa_service
 from risetkit_api.dependencies.services import (
     get_paper_service,
@@ -23,6 +24,7 @@ __all__ = [
     "get_document_store",
     "get_evidence_service",
     "get_extractor",
+    "get_matrix_service",
     "get_paper_service",
     "get_project_service",
     "get_provider",

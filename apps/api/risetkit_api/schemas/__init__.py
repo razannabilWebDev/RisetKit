@@ -10,6 +10,11 @@ from risetkit_api.schemas.documents import (
     JobOut,
 )
 from risetkit_api.schemas.health import HealthResponse
+from risetkit_api.schemas.matrices import (
+    CellUpdateIn,
+    MatrixGenerateIn,
+    MatrixOut,
+)
 from risetkit_api.schemas.papers import (
     PaperOut,
     PaperSaveIn,
@@ -26,6 +31,7 @@ from risetkit_api.schemas.qa import AnswerOut, ClaimOut, ProviderIn, ProviderOut
 
 __all__ = [
     "AnswerOut",
+    "CellUpdateIn",
     "ClaimOut",
     "DocumentChunkOut",
     "DocumentOut",
@@ -35,6 +41,8 @@ __all__ = [
     "EvidenceOut",
     "HealthResponse",
     "JobOut",
+    "MatrixGenerateIn",
+    "MatrixOut",
     "PaperOut",
     "PaperSaveIn",
     "PaperSaveOut",

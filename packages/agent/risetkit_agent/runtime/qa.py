@@ -12,6 +12,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from uuid import UUID
 
+from risetkit_agent.evidence import filter_evidence_ids
 from risetkit_agent.schemas.answer import AnswerSchema
 from risetkit_core.domain.answer import AnswerClaim, ResearchAnswer
 from risetkit_core.domain.document import DocumentChunk, Evidence, EvidenceStatus
@@ -117,17 +118,10 @@ class EvidenceGroundedQA:
         claims: list[AnswerClaim] = []
         rejected: list[str] = []
         for claim in raw.claims:
-            accepted_ids: list[UUID] = []
-            for raw_id in claim.evidence_ids:
-                try:
-                    candidate = UUID(raw_id)
-                except ValueError:
-                    rejected.append(raw_id)
-                    continue
-                if candidate in valid_ids:
-                    accepted_ids.append(candidate)
-                else:
-                    rejected.append(raw_id)
+            accepted_ids, claim_rejected = filter_evidence_ids(
+                claim.evidence_ids, valid_ids
+            )
+            rejected.extend(claim_rejected)
             status = _parse_status(claim.status)
             claims.append(
                 AnswerClaim(

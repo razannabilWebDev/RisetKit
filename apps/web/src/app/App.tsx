@@ -3,6 +3,7 @@ import { HealthBadge } from "../components/HealthBadge";
 import { Sidebar, type Section } from "../components/Sidebar";
 import { AssistantPanel } from "../features/assistant/AssistantPanel";
 import { DocumentsPanel } from "../features/documents/DocumentsPanel";
+import { MatrixPanel } from "../features/matrix/MatrixPanel";
 import { LiteraturePanel } from "../features/literature/LiteraturePanel";
 import { ProjectsPanel } from "../features/projects/ProjectsPanel";
 import { translate, type Locale } from "../i18n";
@@ -92,10 +93,14 @@ export function App() {
           {section === "assistant" && (
             <AssistantPanel strings={strings} project={project} />
           )}
+          {section === "matrix" && (
+            <MatrixPanel strings={strings} project={project} />
+          )}
           {section !== "projects" &&
             section !== "literature" &&
             section !== "documents" &&
-            section !== "assistant" && (
+            section !== "assistant" &&
+            section !== "matrix" && (
             <p style={{ color: "var(--rk-text-muted)" }}>
               {strings.common.comingSoon}
             </p>

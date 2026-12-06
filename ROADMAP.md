@@ -105,8 +105,14 @@ Acceptance:
 - Insufficient evidence produces an explicit abstention.
 - No provider key appears in browser responses or logs.
 
-### Milestone 4 — Literature matrix (Week 6)
+### Milestone 4 — Literature matrix (Week 6) ✅ Implemented
 **Goal:** transform selected papers into an editable evidence-backed comparison.
+
+**Status:** implemented — six required fields with explicit `Not found in source`,
+evidence-linked cells with server-side ID validation, editable cells marked as
+user edits, CSV/Markdown export with formula-injection neutralisation,
+`0005_matrices` migration, project-scoped API and Matrix UI. Verified end-to-end
+with a fake provider: generate → edit → export both formats.
 
 Tasks:
 - Matrix schema and extraction prompts.

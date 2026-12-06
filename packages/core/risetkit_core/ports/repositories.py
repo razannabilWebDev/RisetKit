@@ -17,6 +17,7 @@ from risetkit_core.domain.document import (
     Evidence,
     ResearchJob,
 )
+from risetkit_core.domain.matrix import LiteratureMatrix
 from risetkit_core.domain.paper import Paper, PaperMetadata
 from risetkit_core.domain.project import ResearchProject
 
@@ -135,4 +136,19 @@ class AnswerRepository:
     """Audit trail of generated answers."""
 
     def add(self, answer: ResearchAnswer, question: str) -> ResearchAnswer:
+        raise NotImplementedError
+
+
+class MatrixRepository:
+    """Persistence port for editable literature matrices."""
+
+    def add(self, matrix: LiteratureMatrix) -> LiteratureMatrix:
+        raise NotImplementedError
+
+    def get_for_project(
+        self, project_id: UUID, matrix_id: UUID
+    ) -> LiteratureMatrix | None:
+        raise NotImplementedError
+
+    def save(self, matrix: LiteratureMatrix) -> LiteratureMatrix:
         raise NotImplementedError

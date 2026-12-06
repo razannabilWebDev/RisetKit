@@ -8,13 +8,12 @@ RisetKit is an open-source, local-first AI Research Workspace for students and a
 
 ## Development status
 
-**Milestone 3 is implemented.** The app provides project CRUD, OpenAlex/Crossref
+**Milestone 4 is implemented.** The app provides project CRUD, OpenAlex/Crossref
 search with conservative DOI/title deduplication, PDF upload with validation,
-page-aware extraction, bounded chunks, job statuses, server-issued evidence, and
-evidence-grounded Q&A through a bounded agent with OpenAI-compatible and Gemini
-adapters. The React workspace (EN/ID) includes an Assistant panel with evidence.
-The literature matrix and CLI are deliberately **not implemented yet** — see
-[ROADMAP.md](ROADMAP.md).
+page-aware extraction, bounded chunks, job statuses, server-issued evidence,
+evidence-grounded Q&A, and an editable literature matrix with CSV/Markdown export.
+The React workspace (EN/ID) includes Assistant and Matrix panels. The CLI is
+deliberately **not implemented yet** — see [ROADMAP.md](ROADMAP.md).
 
 AI features are disabled until `LLM_API_KEY` and `LLM_MODEL` are set on the
 server. Selected passages may be sent to the configured external provider; this
@@ -40,6 +39,9 @@ docker compose up --build
 - Jobs: `GET /api/v1/jobs/{id}?project_id=...`
 - Evidence: `POST /api/v1/evidence?project_id=...` (server-issued references only)
 - Assistant: `GET /api/v1/provider` (no secrets), `POST /api/v1/projects/{id}/questions?question=...`
+- Matrix: `POST /api/v1/projects/{id}/matrices`, `GET /api/v1/matrices/{id}?project_id=...`,
+  `PATCH /api/v1/matrices/{id}/cells?project_id=...`,
+  `GET /api/v1/matrices/{id}/export?project_id=...&fmt=csv|md`
 
 OpenAPI docs are generated at <http://localhost:8000/docs>.
 

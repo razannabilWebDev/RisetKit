@@ -6,6 +6,7 @@ from risetkit_core.ports.repositories import (
     DocumentRepository,
     EvidenceRepository,
     JobRepository,
+    MatrixRepository,
     PaperRepository,
     ProjectRepository,
 )
@@ -16,6 +17,7 @@ __all__ = [
     "EvidenceRepository",
     "LLMProvider",
     "JobRepository",
+    "MatrixRepository",
     "PaperRepository",
     "ProviderError",
     "ProjectRepository",

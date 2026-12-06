@@ -22,8 +22,11 @@ from risetkit_api.schemas.projects import (
     ProjectOut,
     ProjectUpdateIn,
 )
+from risetkit_api.schemas.qa import AnswerOut, ClaimOut, ProviderIn, ProviderOut
 
 __all__ = [
+    "AnswerOut",
+    "ClaimOut",
     "DocumentChunkOut",
     "DocumentOut",
     "DocumentPageOut",
@@ -39,5 +42,7 @@ __all__ = [
     "ProjectCreateIn",
     "ProjectOut",
     "ProjectUpdateIn",
+    "ProviderIn",
+    "ProviderOut",
     "SearchResponse",
 ]

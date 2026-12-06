@@ -76,8 +76,17 @@ Acceptance:
 - Failed/empty extraction is not marked ready.
 - Project isolation and deletion tests pass.
 
-### Milestone 3 — Model adapters and evidence-grounded Q&A (Week 5)
+### Milestone 3 — Model adapters and evidence-grounded Q&A (Week 5) ✅ Implemented
 **Goal:** ask questions about selected PDFs with inspectable evidence.
+
+**Status:** implemented — `LLMProvider` port, OpenAI-compatible adapter,
+Gemini adapter (contract-tested with mocked HTTP; NOT verified against a live
+endpoint because no credentials were available), secret redaction, bounded
+agent with allowlisted tools/step budget, structured answer schema, server-side
+evidence-ID validation with abstention, `0004_answers` migration, Q&A API and
+Assistant UI. Verified with fake provider end-to-end: valid evidence →
+`verified` claim; fabricated ID → abstention. Live provider smoke test remains
+opt-in per AGENTS.md.
 
 Tasks:
 - LLM provider protocol.

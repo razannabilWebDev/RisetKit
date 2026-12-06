@@ -16,6 +16,7 @@ from risetkit_api.routers import health as health_router
 from risetkit_api.routers import literature as literature_router
 from risetkit_api.routers import papers as papers_router
 from risetkit_api.routers import projects as projects_router
+from risetkit_api.routers import questions as questions_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -34,6 +35,7 @@ app.include_router(projects_router.router, prefix="/api/v1")
 app.include_router(literature_router.router, prefix="/api/v1")
 app.include_router(papers_router.router, prefix="/api/v1")
 app.include_router(documents_router.router, prefix="/api/v1")
+app.include_router(questions_router.router, prefix="/api/v1")
 
 
 @app.get("/health", include_in_schema=False)

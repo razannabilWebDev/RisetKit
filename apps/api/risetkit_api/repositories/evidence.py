@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from uuid import UUID
 
 from risetkit_core.domain.document import Evidence
 from risetkit_core.ports.repositories import EvidenceRepository
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from risetkit_api.db.models import EvidenceRow
@@ -51,3 +53,11 @@ class SqlEvidenceRepository(EvidenceRepository):
         if row is None or row.project_id != project_id:
             return None
         return _to_domain(row)
+
+    def list_for_project(self, project_id: UUID) -> Sequence[Evidence]:
+        rows = self._session.scalars(
+            select(EvidenceRow)
+            .where(EvidenceRow.project_id == project_id)
+            .order_by(EvidenceRow.created_at)
+        ).all()
+        return [_to_domain(row) for row in rows]

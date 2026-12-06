@@ -3,5 +3,12 @@
 from risetkit_core.application.documents import DocumentService, EvidenceService
 from risetkit_core.application.papers import PaperService
 from risetkit_core.application.projects import ProjectService
+from risetkit_core.application.qa import QAService
 
-__all__ = ["DocumentService", "EvidenceService", "PaperService", "ProjectService"]
+__all__ = [
+    "DocumentService",
+    "EvidenceService",
+    "PaperService",
+    "ProjectService",
+    "QAService",
+]

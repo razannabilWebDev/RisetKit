@@ -2,6 +2,7 @@ interface NavStrings {
   projects: string;
   literature: string;
   documents: string;
+  assistant: string;
   matrix: string;
   settings: string;
 }
@@ -27,6 +28,24 @@ interface CommonStrings {
   loading: string;
   error: string;
   comingSoon: string;
+}
+
+interface AssistantStrings {
+  title: string;
+  questionLabel: string;
+  questionPlaceholder: string;
+  ask: string;
+  asking: string;
+  notConfigured: string;
+  answer: string;
+  evidence: string;
+  verified: string;
+  partiallyVerified: string;
+  unverified: string;
+  limitations: string;
+  abstained: string;
+  model: string;
+  empty: string;
 }
 
 interface DocumentStrings {
@@ -82,6 +101,7 @@ export interface ShellStrings {
   health: HealthStrings;
   welcome: WelcomeStrings;
   common: CommonStrings;
+  assistant: AssistantStrings;
   documents: DocumentStrings;
   projects: ProjectStrings;
   literature: LiteratureStrings;
@@ -94,6 +114,7 @@ export const en: ShellStrings = {
     projects: "Projects",
     literature: "Literature",
     documents: "Documents",
+    assistant: "Assistant",
     matrix: "Literature Matrix",
     settings: "Settings",
   },
@@ -115,6 +136,24 @@ export const en: ShellStrings = {
     loading: "Loading…",
     error: "Something went wrong",
     comingSoon: "This section is not available yet.",
+  },
+  assistant: {
+    title: "Ask your documents",
+    questionLabel: "Question",
+    questionPlaceholder: "e.g. What method did the study use?",
+    ask: "Ask",
+    asking: "Asking…",
+    notConfigured:
+      "AI is disabled. Set LLM_API_KEY and LLM_MODEL on the server to enable evidence-grounded answers.",
+    answer: "Answer",
+    evidence: "Evidence",
+    verified: "Verified",
+    partiallyVerified: "Partially verified",
+    unverified: "Unverified",
+    limitations: "Limitations",
+    abstained: "Insufficient evidence — no answer was generated.",
+    model: "Model",
+    empty: "Ask a question to see an answer with linked evidence.",
   },
   documents: {
     title: "Documents",

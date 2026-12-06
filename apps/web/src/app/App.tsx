@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HealthBadge } from "../components/HealthBadge";
 import { Sidebar, type Section } from "../components/Sidebar";
+import { AssistantPanel } from "../features/assistant/AssistantPanel";
 import { DocumentsPanel } from "../features/documents/DocumentsPanel";
 import { LiteraturePanel } from "../features/literature/LiteraturePanel";
 import { ProjectsPanel } from "../features/projects/ProjectsPanel";
@@ -88,7 +89,13 @@ export function App() {
           {section === "documents" && (
             <DocumentsPanel strings={strings} project={project} />
           )}
-          {section !== "projects" && section !== "literature" && section !== "documents" && (
+          {section === "assistant" && (
+            <AssistantPanel strings={strings} project={project} />
+          )}
+          {section !== "projects" &&
+            section !== "literature" &&
+            section !== "documents" &&
+            section !== "assistant" && (
             <p style={{ color: "var(--rk-text-muted)" }}>
               {strings.common.comingSoon}
             </p>

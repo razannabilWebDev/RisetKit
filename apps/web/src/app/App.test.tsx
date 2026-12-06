@@ -21,6 +21,18 @@ function mockFetch() {
       if (url.includes("/api/v1/projects")) {
         return Promise.resolve({ ok: true, json: async () => [] });
       }
+      if (url.includes("/api/v1/provider")) {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            configured: false,
+            provider: "openai-compatible",
+            model: "",
+            base_url: null,
+            timeout_seconds: 30,
+          }),
+        });
+      }
       return Promise.resolve({ ok: false, status: 404, json: async () => ({}) });
     }),
   );

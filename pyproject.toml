@@ -31,11 +31,11 @@ dev = [
 ]
 
 [tool.setuptools]
-package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api", "risetkit_sources" = "packages/sources/risetkit_sources", "risetkit_documents" = "packages/documents/risetkit_documents" }
+package-dir = { "risetkit_core" = "packages/core/risetkit_core", "risetkit_api" = "apps/api/risetkit_api", "risetkit_sources" = "packages/sources/risetkit_sources", "risetkit_documents" = "packages/documents/risetkit_documents", "risetkit_providers" = "packages/providers/risetkit_providers", "risetkit_agent" = "packages/agent/risetkit_agent" }
 
 [tool.setuptools.packages.find]
-where = ["packages/core", "packages/sources", "packages/documents", "apps/api"]
-include = ["risetkit_core*", "risetkit_sources*", "risetkit_documents*", "risetkit_api*"]
+where = ["packages/core", "packages/sources", "packages/documents", "packages/providers", "packages/agent", "apps/api"]
+include = ["risetkit_core*", "risetkit_sources*", "risetkit_documents*", "risetkit_providers*", "risetkit_agent*", "risetkit_api*"]
 
 [tool.ruff]
 line-length = 88

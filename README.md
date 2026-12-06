@@ -8,13 +8,17 @@ RisetKit is an open-source, local-first AI Research Workspace for students and a
 
 ## Development status
 
-**Milestone 2 is implemented.** The app provides project CRUD, literature
-search via OpenAlex and Crossref, paper saving with conservative DOI/title
-deduplication, PDF upload with signature/MIME/size validation, page-aware text
-extraction via PyMuPDF with local storage, bounded chunks, job statuses and
-server-issued evidence references. The React workspace (EN/ID) can browse and
-upload documents. Evidence-grounded Q&A, the literature matrix, the CLI and AI
-providers are deliberately **not implemented yet** — see [ROADMAP.md](ROADMAP.md).
+**Milestone 3 is implemented.** The app provides project CRUD, OpenAlex/Crossref
+search with conservative DOI/title deduplication, PDF upload with validation,
+page-aware extraction, bounded chunks, job statuses, server-issued evidence, and
+evidence-grounded Q&A through a bounded agent with OpenAI-compatible and Gemini
+adapters. The React workspace (EN/ID) includes an Assistant panel with evidence.
+The literature matrix and CLI are deliberately **not implemented yet** — see
+[ROADMAP.md](ROADMAP.md).
+
+AI features are disabled until `LLM_API_KEY` and `LLM_MODEL` are set on the
+server. Selected passages may be sent to the configured external provider; this
+is disclosed in the Assistant panel. Never put a key in the browser or `.env.example`.
 
 ## Quickstart (Docker Compose)
 
@@ -35,6 +39,7 @@ docker compose up --build
   `GET .../pages`, `GET .../chunks`, `DELETE ...` (all require `project_id`)
 - Jobs: `GET /api/v1/jobs/{id}?project_id=...`
 - Evidence: `POST /api/v1/evidence?project_id=...` (server-issued references only)
+- Assistant: `GET /api/v1/provider` (no secrets), `POST /api/v1/projects/{id}/questions?question=...`
 
 OpenAPI docs are generated at <http://localhost:8000/docs>.
 
@@ -117,6 +122,12 @@ npm run dev
 - `packages/documents/risetkit_documents` — upload validation (signature, MIME,
   size, filename), page-aware PyMuPDF extraction, bounded chunking with exact
   offsets, and local file storage under `RISETKIT_DATA_DIR` (never the web root).
+- `packages/providers/risetkit_providers` — `LLMProvider` adapters for
+  OpenAI-compatible endpoints and Gemini, plus a deterministic fake for CI.
+  Keys are environment-only; errors are normalised and never include secrets.
+- `packages/agent/risetkit_agent` — bounded Q&A workflow: retrieve scoped
+  passages, call one provider, validate model-supplied evidence IDs on the
+  server, abstain when evidence is insufficient. No shell/filesystem/browser tools.
 - `apps/api/risetkit_api` — thin FastAPI routers, typed schemas, middleware
   and database infrastructure. All public endpoints live under `/api/v1`.
 - `apps/web` — React + TypeScript + Tailwind shell using semantic design

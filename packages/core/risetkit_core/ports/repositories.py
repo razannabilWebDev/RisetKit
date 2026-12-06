@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from uuid import UUID
 
+from risetkit_core.domain.answer import ResearchAnswer
 from risetkit_core.domain.document import (
     Document,
     DocumentChunk,
@@ -124,4 +125,14 @@ class EvidenceRepository:
         raise NotImplementedError
 
     def get_for_project(self, project_id: UUID, evidence_id: UUID) -> Evidence | None:
+        raise NotImplementedError
+
+    def list_for_project(self, project_id: UUID) -> Sequence[Evidence]:
+        raise NotImplementedError
+
+
+class AnswerRepository:
+    """Audit trail of generated answers."""
+
+    def add(self, answer: ResearchAnswer, question: str) -> ResearchAnswer:
         raise NotImplementedError

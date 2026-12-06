@@ -1,6 +1,12 @@
 import type { ShellStrings } from "../i18n/en/shell";
 
-export type Section = "projects" | "literature" | "documents" | "matrix" | "settings";
+export type Section =
+  | "projects"
+  | "literature"
+  | "documents"
+  | "assistant"
+  | "matrix"
+  | "settings";
 
 interface SidebarProps {
   strings: ShellStrings;
@@ -12,6 +18,7 @@ const items: Section[] = [
   "projects",
   "literature",
   "documents",
+  "assistant",
   "matrix",
   "settings",
 ];

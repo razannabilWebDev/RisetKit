@@ -42,6 +42,11 @@ class Settings(BaseSettings):
     openalex_api_key: str = Field(default="", alias="OPENALEX_API_KEY")
     crossref_mailto: str = Field(default="", alias="CROSSREF_MAILTO")
 
+    llm_provider: str = Field(default="openai-compatible", alias="LLM_PROVIDER")
+    llm_model: str = Field(default="", alias="LLM_MODEL")
+    llm_base_url: str = Field(default="", alias="LLM_BASE_URL")
+    llm_api_key: str = Field(default="", alias="LLM_API_KEY")
+
     @field_validator("default_locale")
     @classmethod
     def _validate_locale(cls, value: str) -> str:

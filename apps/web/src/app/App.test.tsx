@@ -50,7 +50,7 @@ describe("RisetKit shell", () => {
       screen.getAllByRole("button", { name: "Literature Matrix" })[0],
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Your research workspace" }),
+      screen.getByRole("heading", { name: "Research projects" }),
     ).toBeInTheDocument();
     await waitFor(() => {
       expect(
@@ -71,7 +71,7 @@ describe("RisetKit shell", () => {
       screen.getByRole("navigation").querySelector("button")?.textContent,
     ).toBe("Proyek");
     expect(
-      screen.getByRole("heading", { name: "Ruang kerja riset Anda" }),
+      screen.getByRole("heading", { name: "Proyek riset" }),
     ).toBeInTheDocument();
     await waitFor(() => {
       expect(

@@ -1,3 +1,11 @@
+import {
+  BookOpen,
+  FileText,
+  FolderKanban,
+  LayoutGrid,
+  Settings,
+  Sparkles,
+} from "lucide-react";
 import type { ShellStrings } from "../i18n/en/shell";
 
 export type Section =
@@ -14,64 +22,60 @@ interface SidebarProps {
   onNavigate: (section: Section) => void;
 }
 
-const items: Section[] = [
-  "projects",
-  "literature",
-  "documents",
-  "assistant",
-  "matrix",
-  "settings",
-];
+const workspaceItems = [
+  { key: "projects", icon: FolderKanban },
+  { key: "literature", icon: BookOpen },
+  { key: "documents", icon: FileText },
+] as const;
+
+const analysisItems = [
+  { key: "assistant", icon: Sparkles },
+  { key: "matrix", icon: LayoutGrid },
+  { key: "settings", icon: Settings },
+] as const;
 
 export function Sidebar({ strings, active, onNavigate }: SidebarProps) {
+  const renderItem = (key: Section, Icon: typeof FolderKanban) => (
+    <li key={key}>
+      <button
+        type="button"
+        className="rk-nav-item"
+        aria-current={key === active ? "page" : undefined}
+        disabled={key === "settings"}
+        onClick={() => onNavigate(key)}
+      >
+        <Icon className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+        <span>{strings.nav[key]}</span>
+      </button>
+    </li>
+  );
+
   return (
-    <aside
-      aria-label={strings.topbar.workspace}
-      style={{
-        width: "var(--rk-sidebar-width)",
-        flexShrink: 0,
-        background: "var(--rk-surface)",
-        borderRight: "1px solid var(--rk-border)",
-        display: "flex",
-        flexDirection: "column",
-        padding: "20px 12px",
-      }}
-    >
-      <div style={{ padding: "0 12px 20px" }}>
-        <strong style={{ fontSize: 16 }}>{strings.appName}</strong>
-        <p style={{ margin: "4px 0 0", color: "var(--rk-text-muted)", fontSize: 12 }}>
-          {strings.tagline}
-        </p>
+    <aside className="rk-sidebar" aria-label={strings.topbar.workspace}>
+      <div className="rk-brand">
+        <span className="rk-mark" aria-hidden="true">RK</span>
+        <div>
+          <div className="rk-brand-name">{strings.appName}</div>
+          <p className="rk-tagline">{strings.tagline}</p>
+        </div>
       </div>
+
       <nav aria-label={strings.topbar.workspace}>
-        <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {items.map((key) => (
-            <li key={key} style={{ marginBottom: 4 }}>
-              <button
-                type="button"
-                aria-current={key === active ? "page" : undefined}
-                onClick={() => onNavigate(key)}
-                disabled={key === "settings"}
-                style={{
-                  width: "100%",
-                  textAlign: "left",
-                  padding: "8px 12px",
-                  borderRadius: "var(--rk-radius-control)",
-                  border: "none",
-                  cursor: key === "settings" ? "not-allowed" : "pointer",
-                  color: key === active ? "var(--rk-primary)" : "var(--rk-text)",
-                  background:
-                    key === active ? "var(--rk-surface-muted)" : "transparent",
-                  font: "inherit",
-                  opacity: key === "settings" ? 0.5 : 1,
-                }}
-              >
-                {strings.nav[key]}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="rk-nav-section">
+          <div className="rk-nav-label">{strings.navGroup.workspace}</div>
+          <ul className="rk-nav-list">
+            {workspaceItems.map((item) => renderItem(item.key, item.icon))}
+          </ul>
+        </div>
+        <div className="rk-nav-section">
+          <div className="rk-nav-label">{strings.navGroup.analysis}</div>
+          <ul className="rk-nav-list">
+            {analysisItems.map((item) => renderItem(item.key, item.icon))}
+          </ul>
+        </div>
       </nav>
+
+      <div className="rk-sidebar-foot">{strings.sidebarFoot}</div>
     </aside>
   );
 }

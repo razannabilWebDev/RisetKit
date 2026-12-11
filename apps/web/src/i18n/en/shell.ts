@@ -10,6 +10,12 @@ interface NavStrings {
 interface TopbarStrings {
   workspace: string;
   language: string;
+  theme: string;
+}
+
+interface NavGroupStrings {
+  workspace: string;
+  analysis: string;
 }
 
 interface HealthStrings {
@@ -116,6 +122,8 @@ export interface ShellStrings {
   tagline: string;
   nav: NavStrings;
   topbar: TopbarStrings;
+  navGroup: NavGroupStrings;
+  sidebarFoot: string;
   health: HealthStrings;
   welcome: WelcomeStrings;
   common: CommonStrings;
@@ -140,7 +148,13 @@ export const en: ShellStrings = {
   topbar: {
     workspace: "Workspace",
     language: "Language",
+    theme: "Theme",
   },
+  navGroup: {
+    workspace: "Workspace",
+    analysis: "Analysis",
+  },
+  sidebarFoot: "Local workspace · v0.1.0",
   health: {
     checking: "Checking API…",
     ok: "API connected",
@@ -148,8 +162,8 @@ export const en: ShellStrings = {
     unavailable: "API unreachable",
   },
   welcome: {
-    title: "Your research workspace",
-    body: "Create a project to start collecting literature and documents. Research workflows arrive in the next milestones.",
+    title: "Research projects",
+    body: "Keep literature, imported PDFs, evidence and comparison tables in one local workspace.",
   },
   common: {
     loading: "Loading…",

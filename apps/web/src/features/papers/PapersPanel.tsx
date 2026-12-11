@@ -8,21 +8,16 @@ interface PapersPanelProps {
 
 export function PapersPanel({ strings, papers }: PapersPanelProps) {
   return (
-    <div>
-      <h3>{strings.literature.savedPapers}</h3>
-      {papers.length === 0 && <p>{strings.literature.noSavedPapers}</p>}
-      <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+    <section aria-label={strings.literature.savedPapers}>
+      <h3 className="rk-h3">{strings.literature.savedPapers}</h3>
+      {papers.length === 0 && (
+        <p className="rk-empty">{strings.literature.noSavedPapers}</p>
+      )}
+      <ul className="rk-list">
         {papers.map((paper) => (
-          <li
-            key={paper.id}
-            style={{
-              padding: 12,
-              marginBottom: 6,
-              borderBottom: "1px solid var(--rk-border)",
-            }}
-          >
-            <strong>{paper.title}</strong>
-            <span style={{ display: "block", fontSize: 12, color: "var(--rk-text-muted)" }}>
+          <li key={paper.id} className="rk-list-row" style={{ padding: "12px 16px" }}>
+            <span className="rk-row-title">{paper.title}</span>
+            <span className="rk-row-meta">
               {[paper.authors.join(", "), paper.year, paper.doi]
                 .filter(Boolean)
                 .join(" · ")}
@@ -30,6 +25,6 @@ export function PapersPanel({ strings, papers }: PapersPanelProps) {
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }

@@ -14,7 +14,13 @@ export const id: ShellStrings = {
   topbar: {
     workspace: "Ruang kerja",
     language: "Bahasa",
+    theme: "Tema",
   },
+  navGroup: {
+    workspace: "Ruang kerja",
+    analysis: "Analisis",
+  },
+  sidebarFoot: "Ruang kerja lokal · v0.1.0",
   health: {
     checking: "Memeriksa API…",
     ok: "API terhubung",
@@ -22,8 +28,8 @@ export const id: ShellStrings = {
     unavailable: "API tidak dapat dijangkau",
   },
   welcome: {
-    title: "Ruang kerja riset Anda",
-    body: "Buat proyek untuk mulai mengumpulkan literatur dan dokumen. Alur riset hadir pada tahap berikutnya.",
+    title: "Proyek riset",
+    body: "Simpan literatur, PDF, bukti, dan tabel perbandingan dalam satu ruang kerja lokal.",
   },
   common: {
     loading: "Memuat…",

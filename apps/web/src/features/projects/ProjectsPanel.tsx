@@ -1,13 +1,15 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, FolderPlus } from "lucide-react";
 import { createProject, listProjects, type Project } from "../../lib/api";
 import type { ShellStrings } from "../../i18n/en/shell";
 
 interface ProjectsPanelProps {
   strings: ShellStrings;
+  locale: string;
   onOpen: (project: Project) => void;
 }
 
-export function ProjectsPanel({ strings, onOpen }: ProjectsPanelProps) {
+export function ProjectsPanel({ strings, locale, onOpen }: ProjectsPanelProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -15,16 +17,20 @@ export function ProjectsPanel({ strings, onOpen }: ProjectsPanelProps) {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let active = true;
     listProjects()
-      .then(setProjects)
-      .catch((err: unknown) => {
-        if (err instanceof Error && err.name !== "AbortError") {
-          setError(err.message);
-        }
+      .then((items) => {
+        if (active) setProjects(items);
       })
-      .finally(() => setLoading(false));
-    return () => controller.abort();
+      .catch((err: unknown) => {
+        if (active && err instanceof Error) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function handleCreate(event: FormEvent) {
@@ -38,7 +44,7 @@ export function ProjectsPanel({ strings, onOpen }: ProjectsPanelProps) {
       setName("");
       onOpen(project);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create project");
+      setError(err instanceof Error ? err.message : strings.common.error);
     } finally {
       setSaving(false);
     }
@@ -46,57 +52,58 @@ export function ProjectsPanel({ strings, onOpen }: ProjectsPanelProps) {
 
   return (
     <section aria-label={strings.nav.projects}>
-      <h2 style={{ marginTop: 0 }}>{strings.nav.projects}</h2>
-      <form onSubmit={handleCreate} style={{ display: "flex", gap: 8, marginBottom: 24 }}>
-        <label htmlFor="project-name" style={{ position: "absolute", left: -9999 }}>
+      <h2 className="rk-section-title">{strings.nav.projects}</h2>
+      <form className="rk-form-row" onSubmit={handleCreate}>
+        <label className="rk-visually-hidden" htmlFor="project-name">
           {strings.projects.nameLabel}
         </label>
         <input
           id="project-name"
+          className="rk-input"
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder={strings.projects.namePlaceholder}
-          style={{
-            flex: 1,
-            padding: "8px 12px",
-            borderRadius: "var(--rk-radius-control)",
-            border: "1px solid var(--rk-border)",
-            background: "var(--rk-surface)",
-            color: "var(--rk-text)",
-            font: "inherit",
-          }}
         />
-        <button type="submit" disabled={saving} style={primaryButton}>
+        <button className="rk-btn rk-btn-primary" type="submit" disabled={saving}>
+          <FolderPlus className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
           {saving ? strings.projects.creating : strings.projects.create}
         </button>
       </form>
 
-      {error && <p role="alert" style={{ color: "var(--rk-danger)" }}>{error}</p>}
-      {loading && <p>{strings.common.loading}</p>}
-      {!loading && projects.length === 0 && <p>{strings.projects.empty}</p>}
+      {error && <p className="rk-alert rk-alert-error" role="alert">{error}</p>}
+      {loading && (
+        <div style={{ maxWidth: 320 }}>
+          <div className="rk-skeleton" style={{ marginBottom: 8 }} />
+          <div className="rk-skeleton" style={{ width: "60%" }} />
+        </div>
+      )}
+      {!loading && projects.length === 0 && (
+        <p className="rk-empty">{strings.projects.empty}</p>
+      )}
 
-      <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+      <ul className="rk-list">
         {projects.map((project) => (
-          <li key={project.id} style={{ marginBottom: 8 }}>
+          <li key={project.id}>
             <button
               type="button"
+              className="rk-list-row rk-row-clickable"
               onClick={() => onOpen(project)}
-              style={{
-                width: "100%",
-                textAlign: "left",
-                padding: 16,
-                background: "var(--rk-surface)",
-                border: "1px solid var(--rk-border)",
-                borderRadius: "var(--rk-radius-card)",
-                color: "var(--rk-text)",
-                cursor: "pointer",
-                font: "inherit",
-              }}
             >
-              <strong>{project.name}</strong>
-              <span style={{ display: "block", marginTop: 4, color: "var(--rk-text-muted)", fontSize: 12 }}>
-                {project.locale.toUpperCase()} · {new Date(project.created_at).toLocaleDateString()}
+              <span className="rk-row-title">{project.name}</span>
+              <span className="rk-row-meta rk-mono">
+                {project.locale.toUpperCase()} ·{" "}
+                {new Date(project.created_at).toLocaleDateString(locale, {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
               </span>
+              <ArrowRight
+                className="rk-nav-icon" size={16}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                style={{ float: "right", marginTop: -16, color: "var(--rk-primary)" }}
+              />
             </button>
           </li>
         ))}
@@ -104,13 +111,3 @@ export function ProjectsPanel({ strings, onOpen }: ProjectsPanelProps) {
     </section>
   );
 }
-
-const primaryButton: React.CSSProperties = {
-  padding: "8px 16px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "none",
-  background: "var(--rk-primary)",
-  color: "#fff",
-  cursor: "pointer",
-  font: "inherit",
-};

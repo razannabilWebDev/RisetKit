@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* DESIGN_SYSTEM.md §3 — semantic tokens. Components must not hard-code colors. */
+/* DESIGN_SYSTEM.md §3 — semantic tokens. Components use .rk-* classes only. */
 :root {
   --rk-bg: #f8fafc;
   --rk-surface: #ffffff;
@@ -14,11 +14,15 @@
   --rk-warning: #b45309;
   --rk-danger: #b91c1c;
   --rk-info: #0369a1;
-  --rk-radius-control: 6px;
-  --rk-radius-card: 8px;
-  --rk-radius-dialog: 12px;
+  --rk-radius-control: 8px;
+  --rk-radius-card: 12px;
+  --rk-radius-dialog: 16px;
   --rk-sidebar-width: 248px;
   --rk-topbar-height: 60px;
+  --rk-hairline: rgba(15, 23, 42, 0.08);
+  --rk-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --rk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rk-bg-tint: #f7f8fa;
 }
 
 .dark {
@@ -34,10 +38,20 @@
   --rk-warning: #fbbf24;
   --rk-danger: #f87171;
   --rk-info: #38bdf8;
+  --rk-hairline: rgba(248, 250, 252, 0.08);
+  --rk-shadow: none;
+  --rk-bg-tint: #0d1524;
 }
 
 :where(html, body, #root) {
   min-height: 100%;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -47,6 +61,520 @@ body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Shell -------------------------------------------------------------- */
+.rk-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.rk-sidebar {
+  width: var(--rk-sidebar-width);
+  flex: 0 0 var(--rk-sidebar-width);
+  background: var(--rk-bg-tint);
+  border-right: 1px solid var(--rk-hairline);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 16px;
+}
+
+.rk-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 24px;
+}
+
+.rk-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--rk-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rk-brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rk-tagline {
+  margin: 2px 0 0;
+  color: var(--rk-text-muted);
+  font-size: 12px;
+}
+
+.rk-nav-section {
+  padding: 0 8px;
+  margin-top: 24px;
+}
+
+.rk-nav-label {
+  padding: 0 12px 8px;
+  color: var(--rk-text-muted);
+  font-size: 12px;
+}
+
+.rk-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rk-nav-item {
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-radius: var(--rk-radius-control);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rk-text-muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms var(--rk-ease), color 140ms var(--rk-ease);
+}
+
+.rk-nav-item:hover:not(:disabled) {
+  background: var(--rk-surface-muted);
+  color: var(--rk-text);
+}
+
+.rk-nav-item[aria-current="page"] {
+  background: var(--rk-surface);
+  border-color: var(--rk-hairline);
+  color: var(--rk-primary);
+  box-shadow: var(--rk-shadow);
+}
+
+.rk-nav-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rk-nav-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: currentColor;
+}
+
+.rk-sidebar-foot {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--rk-hairline);
+  color: var(--rk-text-muted);
+  font-size: 11px;
+}
+
+.rk-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rk-topbar {
+  height: var(--rk-topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  background: var(--rk-surface);
+  border-bottom: 1px solid var(--rk-hairline);
+}
+
+.rk-breadcrumb {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rk-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rk-content {
+  max-width: 1100px;
+  padding: 32px;
+}
+
+/* ---- Type ---------------------------------------------------------------- */
+.rk-title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+.rk-subtitle {
+  color: var(--rk-text-muted);
+  font-size: 14px;
+  margin: 0 0 32px;
+  max-width: 36rem;
+}
+
+.rk-section-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.rk-h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.rk-meta {
+  color: var(--rk-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rk-mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Controls ------------------------------------------------------------ */
+.rk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--rk-radius-control);
+  border: 1px solid var(--rk-hairline);
+  background: var(--rk-surface-muted);
+  color: var(--rk-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms var(--rk-ease), border-color 140ms var(--rk-ease);
+  white-space: nowrap;
+}
+.rk-btn:hover:not(:disabled) {
+  background: var(--rk-surface);
+  border-color: var(--rk-border);
+}
+.rk-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.rk-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rk-btn-primary {
+  background: var(--rk-primary);
+  border-color: var(--rk-primary);
+  color: #fff;
+}
+.dark .rk-btn-primary {
+  background: #e8edf7;
+  border-color: #e8edf7;
+  color: #0b1220;
+}
+.rk-btn-primary:hover:not(:disabled) {
+  background: var(--rk-primary-hover);
+  border-color: var(--rk-primary-hover);
+}
+.dark .rk-btn-primary:hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+}
+
+.rk-btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rk-text-muted);
+}
+.rk-btn-quiet:hover:not(:disabled) {
+  background: var(--rk-surface-muted);
+  color: var(--rk-text);
+}
+
+.rk-btn-danger {
+  color: var(--rk-danger);
+}
+
+.rk-btn-icon {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+}
+
+.rk-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--rk-radius-control);
+  border: 1px solid var(--rk-border);
+  background: var(--rk-surface);
+  color: var(--rk-text);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 140ms var(--rk-ease);
+}
+.rk-input::placeholder {
+  color: var(--rk-text-muted);
+}
+.rk-input:focus {
+  border-color: var(--rk-primary);
+}
+
+.rk-form-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.rk-visually-hidden {
+  position: absolute;
+  left: -9999px;
+}
+
+/* ---- Feedback ------------------------------------------------------------ */
+.rk-alert {
+  padding: 12px 16px;
+  margin: 0 0 16px;
+  border-radius: var(--rk-radius-card);
+  border: 1px solid var(--rk-hairline);
+  background: var(--rk-surface);
+  color: var(--rk-text);
+  font-size: 13px;
+}
+.rk-alert-error {
+  border-left: 3px solid var(--rk-danger);
+}
+.rk-alert-success {
+  border-left: 3px solid var(--rk-success);
+}
+.rk-alert-info {
+  border-left: 3px solid var(--rk-info);
+}
+
+.rk-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--rk-text-muted);
+  background: var(--rk-surface);
+  border: 1px dashed var(--rk-border);
+  border-radius: var(--rk-radius-card);
+  font-size: 13px;
+}
+
+.rk-skeleton {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--rk-surface-muted);
+}
+
+/* ---- Card ---------------------------------------------------------------- */
+.rk-card {
+  padding: 20px 24px;
+  background: var(--rk-surface);
+  border: 1px solid var(--rk-hairline);
+  border-radius: var(--rk-radius-card);
+  box-shadow: var(--rk-shadow);
+}
+.rk-card + .rk-card {
+  margin-top: 8px;
+}
+
+.rk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rk-list-row {
+  padding: 16px 20px;
+  background: var(--rk-surface);
+  border: 1px solid var(--rk-hairline);
+  border-radius: var(--rk-radius-card);
+  margin-bottom: 8px;
+}
+
+.rk-row-clickable {
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: var(--rk-text);
+  cursor: pointer;
+  transition: border-color 140ms var(--rk-ease);
+}
+.rk-row-clickable:hover {
+  border-color: var(--rk-primary);
+}
+
+.rk-row-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rk-row-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--rk-text-muted);
+  font-size: 12px;
+}
+
+/* ---- Badge — signature: quiet text + dot -------------------------------- */
+.rk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--rk-surface-muted);
+  color: var(--rk-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rk-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.rk-badge-ok { color: var(--rk-success); }
+.rk-badge-warn { color: var(--rk-warning); }
+.rk-badge-error { color: var(--rk-danger); }
+.rk-badge-info { color: var(--rk-info); }
+.rk-badge-primary { color: var(--rk-primary); }
+
+/* Signature: evidence line — the one detail that belongs to RisetKit */
+.rk-evidence {
+  border-left: 3px solid var(--rk-primary);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: var(--rk-surface-muted);
+  border-radius: 0 var(--rk-radius-card) var(--rk-radius-card) 0;
+}
+.rk-evidence-text {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.rk-evidence-ids {
+  color: var(--rk-info);
+  font-size: 11px;
+}
+
+.rk-meter {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rk-surface-muted);
+  overflow: hidden;
+  max-width: 96px;
+}
+.rk-meter-fill {
+  height: 100%;
+  background: var(--rk-primary);
+}
+
+/* ---- Table --------------------------------------------------------------- */
+.rk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rk-hairline);
+  border-radius: var(--rk-radius-card);
+  background: var(--rk-surface);
+}
+.rk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rk-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--rk-surface-muted);
+  border-bottom: 1px solid var(--rk-border);
+  font-weight: 500;
+  color: var(--rk-text-muted);
+  white-space: nowrap;
+}
+.rk-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rk-hairline);
+  vertical-align: top;
+}
+.rk-table tr:last-child td {
+  border-bottom: none;
+}
+.rk-table th:first-child,
+.rk-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--rk-surface);
+  font-weight: 500;
+  min-width: 160px;
+}
+.rk-table th:first-child {
+  background: var(--rk-surface-muted);
+  z-index: 3;
+}
+
+.rk-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rk-page-block {
+  margin-bottom: 16px;
+}
+.rk-page-block h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--rk-text-muted);
+}
+.rk-page-text {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--rk-surface-muted);
+  border-radius: var(--rk-radius-card);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.rk-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--rk-text-muted);
 }
 
 :focus-visible {
@@ -60,5 +588,35 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --rk-sidebar-width: 64px;
+  }
+  .rk-brand-name,
+  .rk-tagline,
+  .rk-nav-label,
+  .rk-nav-item span,
+  .rk-sidebar-foot {
+    display: none;
+  }
+  .rk-sidebar {
+    padding: 20px 8px;
+  }
+  .rk-brand {
+    padding: 0 0 24px;
+    justify-content: center;
+  }
+  .rk-nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+  .rk-topbar {
+    padding: 0 16px;
+  }
+  .rk-content {
+    padding: 24px 16px;
   }
 }

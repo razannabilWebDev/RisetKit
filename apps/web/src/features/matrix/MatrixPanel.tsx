@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { Download, Pencil, Table2 } from "lucide-react";
 import type { ShellStrings } from "../../i18n/en/shell";
 import {
   exportMatrix,
@@ -31,11 +32,17 @@ export function MatrixPanel({ strings, project }: MatrixPanelProps) {
       setSources([]);
       return;
     }
+    let active = true;
     listDocuments(project.id)
-      .then((documents) => setSources(documents.map((d) => d.id)))
+      .then((documents) => {
+        if (active) setSources(documents.map((d) => d.id));
+      })
       .catch((err: unknown) => {
-        if (err instanceof Error) setError(err.message);
+        if (active && err instanceof Error) setError(err.message);
       });
+    return () => {
+      active = false;
+    };
   }, [project]);
 
   async function handleGenerate(event: FormEvent) {
@@ -81,58 +88,58 @@ export function MatrixPanel({ strings, project }: MatrixPanelProps) {
 
   return (
     <section aria-label={strings.matrix.title}>
-      <h2 style={{ marginTop: 0 }}>{strings.matrix.title}</h2>
-      {!project && <p>{strings.documents.selectProjectFirst}</p>}
+      <h2 className="rk-section-title">{strings.matrix.title}</h2>
+      {!project && <p className="rk-empty">{strings.documents.selectProjectFirst}</p>}
       {project && (
         <>
-          <form onSubmit={handleGenerate} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-            <label htmlFor="matrix-title" style={{ position: "absolute", left: -9999 }}>
+          <form className="rk-form-row" onSubmit={handleGenerate}>
+            <label className="rk-visually-hidden" htmlFor="matrix-title">
               {strings.matrix.nameLabel}
             </label>
             <input
               id="matrix-title"
+              className="rk-input"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder={strings.matrix.namePlaceholder}
-              style={{
-                flex: 1,
-                padding: "8px 12px",
-                borderRadius: "var(--rk-radius-control)",
-                border: "1px solid var(--rk-border)",
-                background: "var(--rk-surface)",
-                color: "var(--rk-text)",
-                font: "inherit",
-              }}
             />
-            <button type="submit" disabled={busy || sources.length === 0} style={primary}>
+            <button
+              className="rk-btn rk-btn-primary"
+              type="submit"
+              disabled={busy || sources.length === 0}
+            >
+              <Table2 className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
               {busy ? strings.matrix.generating : strings.matrix.generate}
             </button>
           </form>
-          {sources.length === 0 && <p>{strings.matrix.noSources}</p>}
-          {error && <p role="alert" style={{ color: "var(--rk-danger)" }}>{error}</p>}
-          {notice && <p role="status" style={{ color: "var(--rk-success)" }}>{notice}</p>}
-          {!matrix && <p>{strings.matrix.empty}</p>}
+          {sources.length === 0 && (
+            <p className="rk-alert rk-alert-info">{strings.matrix.noSources}</p>
+          )}
+          {error && <p className="rk-alert rk-alert-error" role="alert">{error}</p>}
+          {notice && <p className="rk-alert rk-alert-success" role="status">{notice}</p>}
+          {!matrix && <p className="rk-empty">{strings.matrix.empty}</p>}
 
           {matrix && (
             <>
               <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-                <button type="button" onClick={() => handleExport("csv")} style={secondary}>
+                <button className="rk-btn" type="button" onClick={() => handleExport("csv")}>
+                  <Download className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
                   {strings.matrix.exportCsv}
                 </button>
-                <button type="button" onClick={() => handleExport("md")} style={secondary}>
+                <button className="rk-btn" type="button" onClick={() => handleExport("md")}>
+                  <Download className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
                   {strings.matrix.exportMd}
                 </button>
               </div>
-              <div style={{ overflowX: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+
+              <div className="rk-table-wrap">
+                <table className="rk-table">
                   <thead>
                     <tr>
-                      <th style={{ textAlign: "left", borderBottom: "2px solid var(--rk-border)", padding: 8 }}>
-                        {strings.matrix.source}
-                      </th>
+                      <th scope="col">{strings.matrix.source}</th>
                       {FIELDS.map((field) => (
-                        <th key={field} style={{ textAlign: "left", borderBottom: "2px solid var(--rk-border)", padding: 8 }}>
-                          {field}
+                        <th key={field} scope="col">
+                          {field.charAt(0).toUpperCase() + field.slice(1)}
                         </th>
                       ))}
                     </tr>
@@ -140,50 +147,59 @@ export function MatrixPanel({ strings, project }: MatrixPanelProps) {
                   <tbody>
                     {matrix.rows.map((row) => (
                       <tr key={row.source_id}>
-                        <td style={{ padding: 8, borderBottom: "1px solid var(--rk-border)", verticalAlign: "top" }}>
-                          {row.source_label}
-                        </td>
+                        <th scope="row">{row.source_label}</th>
                         {FIELDS.map((field) => {
                           const cell = row.cells[field];
                           const key = `${row.source_id}:${field}`;
                           return (
-                            <td key={field} style={{ padding: 8, borderBottom: "1px solid var(--rk-border)", verticalAlign: "top", minWidth: 160 }}>
+                            <td key={field}>
                               {editing === key ? (
-                                <>
+                                <div className="rk-cell-stack">
                                   <input
                                     aria-label={`${field} ${row.source_label}`}
+                                    className="rk-input"
                                     value={draft}
                                     onChange={(event) => setDraft(event.target.value)}
-                                    style={{ width: "100%", padding: 4, border: "1px solid var(--rk-border)", borderRadius: 4 }}
                                   />
-                                  <button type="button" disabled={busy} onClick={() => handleSave(row.source_id, field)} style={secondary}>
+                                  <button
+                                    className="rk-btn"
+                                    type="button"
+                                    disabled={busy}
+                                    onClick={() => handleSave(row.source_id, field)}
+                                  >
                                     {strings.matrix.save}
                                   </button>
-                                </>
+                                </div>
                               ) : (
-                                <>
+                                <div className="rk-cell-stack">
                                   <span>{cell?.value ?? "Not found in source"}</span>
-                                  {cell?.edited && (
-                                    <span style={{ marginLeft: 4, color: "var(--rk-warning)", fontSize: 11 }}>
-                                      ({strings.matrix.edited})
-                                    </span>
-                                  )}
-                                  {cell && cell.evidence_ids.length > 0 && (
-                                    <span style={{ display: "block", color: "var(--rk-info)", fontSize: 11 }}>
-                                      {cell.evidence_ids.length} {strings.matrix.evidence}
-                                    </span>
-                                  )}
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setEditing(key);
-                                      setDraft(cell?.value ?? "");
-                                    }}
-                                    style={{ ...secondary, marginTop: 4, fontSize: 11 }}
+                                  <span
+                                    style={{ display: "flex", alignItems: "center", gap: 8 }}
                                   >
-                                    {strings.matrix.edit}
-                                  </button>
-                                </>
+                                    {cell?.edited && (
+                                      <span className="rk-badge rk-badge-warn">
+                                        {strings.matrix.edited}
+                                      </span>
+                                    )}
+                                    {cell && cell.evidence_ids.length > 0 && (
+                                      <span className="rk-badge rk-badge-info">
+                                        <span className="rk-badge-dot" aria-hidden="true" />
+                                        {cell.evidence_ids.length} {strings.matrix.evidence}
+                                      </span>
+                                    )}
+                                    <button
+                                      className="rk-btn rk-btn-quiet rk-btn-icon"
+                                      type="button"
+                                      onClick={() => {
+                                        setEditing(key);
+                                        setDraft(cell?.value ?? "");
+                                      }}
+                                      aria-label={`${strings.matrix.edit} ${field}`}
+                                    >
+                                      <Pencil className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+                                    </button>
+                                  </span>
+                                </div>
                               )}
                             </td>
                           );
@@ -200,23 +216,3 @@ export function MatrixPanel({ strings, project }: MatrixPanelProps) {
     </section>
   );
 }
-
-const primary: React.CSSProperties = {
-  padding: "8px 16px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "none",
-  background: "var(--rk-primary)",
-  color: "#fff",
-  cursor: "pointer",
-  font: "inherit",
-};
-
-const secondary: React.CSSProperties = {
-  padding: "6px 12px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "1px solid var(--rk-border)",
-  background: "var(--rk-surface-muted)",
-  color: "var(--rk-text)",
-  cursor: "pointer",
-  font: "inherit",
-};

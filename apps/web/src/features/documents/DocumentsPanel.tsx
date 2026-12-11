@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from "react";
+import { Eye, FileText, Trash2 } from "lucide-react";
 import type { ShellStrings } from "../../i18n/en/shell";
 import {
   deleteDocument,
@@ -15,12 +16,12 @@ interface DocumentsPanelProps {
   project: Project | null;
 }
 
-const statusColor = (status: DocumentInfo["status"]): string =>
+const statusTone = (status: DocumentInfo["status"]): string =>
   status === "ready"
-    ? "var(--rk-success)"
+    ? "rk-badge-ok"
     : status === "failed"
-      ? "var(--rk-danger)"
-      : "var(--rk-warning)";
+      ? "rk-badge-error"
+      : "rk-badge-warn";
 
 export function DocumentsPanel({ strings, project }: DocumentsPanelProps) {
   const [documents, setDocuments] = useState<DocumentInfo[]>([]);
@@ -30,19 +31,29 @@ export function DocumentsPanel({ strings, project }: DocumentsPanelProps) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!project) {
       setDocuments([]);
+      setLoading(false);
       return;
     }
-    const controller = new AbortController();
+    let active = true;
+    setLoading(true);
     listDocuments(project.id)
-      .then(setDocuments)
+      .then((items) => {
+        if (active) setDocuments(items);
+      })
       .catch((err: unknown) => {
-        if (err instanceof Error) setError(err.message);
+        if (active && err instanceof Error) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-    return () => controller.abort();
+    return () => {
+      active = false;
+    };
   }, [project]);
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
@@ -77,7 +88,6 @@ export function DocumentsPanel({ strings, project }: DocumentsPanelProps) {
 
   async function handleDelete(document: DocumentInfo) {
     if (!project) return;
-    // Destructive action requires explicit confirmation (AGENTS.md §4).
     if (!window.confirm(`${strings.documents.delete}: ${document.original_filename}?`)) {
       return;
     }
@@ -104,82 +114,99 @@ export function DocumentsPanel({ strings, project }: DocumentsPanelProps) {
 
   return (
     <section aria-label={strings.nav.documents}>
-      <h2 style={{ marginTop: 0 }}>{strings.documents.title}</h2>
-      {!project && <p>{strings.documents.selectProjectFirst}</p>}
+      <h2 className="rk-section-title">{strings.documents.title}</h2>
+      {!project && <p className="rk-empty">{strings.documents.selectProjectFirst}</p>}
       {project && (
         <>
-          <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 20 }}>
-            <label htmlFor="pdf-upload" style={{ position: "absolute", left: -9999 }}>
-              {strings.documents.uploadLabel}
+          <div className="rk-form-row">
+            <input
+              id="pdf-upload"
+              className="rk-visually-hidden"
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={handleFile}
+            />
+            <label className="rk-btn" htmlFor="pdf-upload">
+              <FileText className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+              {uploading ? strings.documents.uploading : strings.documents.uploadLabel}
             </label>
-            <input id="pdf-upload" type="file" accept="application/pdf,.pdf" onChange={handleFile} />
-            <span aria-live="polite" style={{ fontSize: 12, color: "var(--rk-text-muted)" }}>
+            <span className="rk-meta" aria-live="polite">
               {uploading ? strings.documents.uploading : ""}
             </span>
           </div>
-          {error && <p role="alert" style={{ color: "var(--rk-danger)" }}>{error}</p>}
-          {notice && <p role="status" style={{ color: "var(--rk-success)" }}>{notice}</p>}
-          {documents.length === 0 && <p>{strings.documents.empty}</p>}
-          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {error && <p className="rk-alert rk-alert-error" role="alert">{error}</p>}
+          {notice && <p className="rk-alert rk-alert-success" role="status">{notice}</p>}
+          {loading && <div className="rk-skeleton" style={{ maxWidth: 360, marginBottom: 8 }} />}
+          {!loading && documents.length === 0 && (
+            <p className="rk-empty">{strings.documents.empty}</p>
+          )}
+
+          <ul className="rk-list">
             {documents.map((document) => (
-              <li
-                key={document.id}
-                style={{
-                  padding: 16,
-                  marginBottom: 8,
-                  background: "var(--rk-surface)",
-                  border: "1px solid var(--rk-border)",
-                  borderRadius: "var(--rk-radius-card)",
-                }}
-              >
-                <strong>{document.original_filename}</strong>
-                <p style={{ margin: "6px 0", fontSize: 12 }}>
-                  <span style={{ color: statusColor(document.status) }}>
-                    {statusLabel(document.status)}
-                  </span>
-                  {" · "}
-                  {document.page_count ?? 0} {strings.documents.pages}
-                  {" · "}
-                  {(document.size_bytes / 1024).toFixed(0)} KB
-                </p>
-                {document.error_code && (
-                  <p style={{ fontSize: 12, color: "var(--rk-danger)" }}>
-                    {document.error_code}
-                  </p>
-                )}
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button type="button" onClick={() => handleView(document)} style={button}>
-                    {showText && selected?.id === document.id
-                      ? strings.documents.hideText
-                      : strings.documents.viewText}
-                  </button>
-                  <button type="button" onClick={() => handleDelete(document)} style={buttonDanger}>
-                    {strings.documents.delete}
-                  </button>
+              <li key={document.id} className="rk-list-row">
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+                  <div style={{ minWidth: 0 }}>
+                    <span className="rk-row-title">
+                      <FileText
+                        className="rk-nav-icon" size={16}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                        style={{ display: "inline", verticalAlign: "-3px", marginRight: 8 }}
+                      />
+                      {document.original_filename}
+                    </span>
+                    <span className="rk-row-meta">
+                      <span className={`rk-badge ${statusTone(document.status)}`}>
+                        <span className="rk-badge-dot" aria-hidden="true" />
+                        {statusLabel(document.status)}
+                      </span>
+                      {"  "}
+                      {document.page_count ?? 0} {strings.documents.pages}
+                      {" · "}
+                      <span className="rk-mono">
+                        {(document.size_bytes / 1024).toFixed(0)} KB
+                      </span>
+                    </span>
+                    {document.error_code && (
+                      <span className="rk-row-meta" style={{ color: "var(--rk-danger)" }}>
+                        {document.error_code}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ display: "flex", gap: 8, flex: "0 0 auto" }}>
+                    <button
+                      className="rk-btn"
+                      type="button"
+                      onClick={() => handleView(document)}
+                      aria-expanded={showText && selected?.id === document.id}
+                    >
+                      <Eye className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+                      {showText && selected?.id === document.id
+                        ? strings.documents.hideText
+                        : strings.documents.viewText}
+                    </button>
+                    <button
+                      className="rk-btn rk-btn-danger rk-btn-icon"
+                      type="button"
+                      onClick={() => handleDelete(document)}
+                      aria-label={strings.documents.delete}
+                      title={strings.documents.delete}
+                    >
+                      <Trash2 className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
+
                 {showText && selected?.id === document.id && (
-                  <div style={{ marginTop: 12 }}>
-                    {pages.length === 0 && <p>{strings.documents.noText}</p>}
+                  <div style={{ marginTop: 16 }}>
+                    {pages.length === 0 && <p className="rk-meta">{strings.documents.noText}</p>}
                     {pages.map((page) => (
-                      <article key={page.id} style={{ marginBottom: 16 }}>
-                        <h4 style={{ margin: "0 0 4px", fontSize: 13 }}>
+                      <div key={page.id} className="rk-page-block">
+                        <h4>
                           {strings.documents.pages} {page.page_number}
                         </h4>
-                        <pre
-                          style={{
-                            whiteSpace: "pre-wrap",
-                            fontFamily: "inherit",
-                            fontSize: 13,
-                            lineHeight: 1.6,
-                            margin: 0,
-                            padding: 12,
-                            background: "var(--rk-surface-muted)",
-                            borderRadius: "var(--rk-radius-card)",
-                          }}
-                        >
-                          {page.text}
-                        </pre>
-                      </article>
+                        <pre className="rk-page-text">{page.text}</pre>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -191,18 +218,3 @@ export function DocumentsPanel({ strings, project }: DocumentsPanelProps) {
     </section>
   );
 }
-
-const button: React.CSSProperties = {
-  padding: "6px 12px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "1px solid var(--rk-border)",
-  background: "var(--rk-surface-muted)",
-  color: "var(--rk-text)",
-  cursor: "pointer",
-  font: "inherit",
-};
-
-const buttonDanger: React.CSSProperties = {
-  ...button,
-  color: "var(--rk-danger)",
-};

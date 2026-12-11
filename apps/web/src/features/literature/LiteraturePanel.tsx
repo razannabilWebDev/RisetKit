@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Search } from "lucide-react";
 import type { ShellStrings } from "../../i18n/en/shell";
 import {
   listProjectPapers,
@@ -73,99 +74,89 @@ export function LiteraturePanel({
 
   return (
     <section aria-label={strings.nav.literature}>
-      <h2 style={{ marginTop: 0 }}>{strings.nav.literature}</h2>
-      <p style={{ color: "var(--rk-text-muted)", marginTop: 0 }}>
+      <h2 className="rk-section-title">{strings.nav.literature}</h2>
+      <p className="rk-meta" style={{ marginTop: -8, marginBottom: 20 }}>
         {project
           ? `${strings.literature.activeProject} ${project.name}`
           : strings.literature.selectProjectFirst}
       </p>
 
-      <form onSubmit={handleSearch} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-        <label htmlFor="literature-query" style={{ position: "absolute", left: -9999 }}>
+      <form className="rk-form-row" onSubmit={handleSearch}>
+        <label className="rk-visually-hidden" htmlFor="literature-query">
           {strings.literature.searchLabel}
         </label>
         <input
           id="literature-query"
+          className="rk-input"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={strings.literature.searchPlaceholder}
-          style={{
-            flex: 1,
-            padding: "8px 12px",
-            borderRadius: "var(--rk-radius-control)",
-            border: "1px solid var(--rk-border)",
-            background: "var(--rk-surface)",
-            color: "var(--rk-text)",
-            font: "inherit",
-          }}
         />
-        <button type="submit" disabled={searching} style={primaryButton}>
+        <button className="rk-btn rk-btn-primary" type="submit" disabled={searching}>
+          <Search className="rk-nav-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
           {searching ? strings.literature.searching : strings.literature.search}
         </button>
       </form>
 
-      {error && <p role="alert" style={{ color: "var(--rk-danger)" }}>{error}</p>}
-      {notice && <p role="status" style={{ color: "var(--rk-success)" }}>{notice}</p>}
+      {error && <p className="rk-alert rk-alert-error" role="alert">{error}</p>}
+      {notice && <p className="rk-alert rk-alert-info" role="status">{notice}</p>}
 
-      <ul style={{ listStyle: "none", margin: "0 0 32px", padding: 0 }}>
-        {results.map((paper) => (
-          <li
-            key={`${paper.source}:${paper.source_id}`}
-            style={{
-              padding: 16,
-              marginBottom: 8,
-              background: "var(--rk-surface)",
-              border: "1px solid var(--rk-border)",
-              borderRadius: "var(--rk-radius-card)",
-            }}
-          >
-            <strong>{paper.title}</strong>
-            <p style={{ margin: "6px 0", fontSize: 12, color: "var(--rk-text-muted)" }}>
-              {[paper.authors.join(", "), paper.year, paper.venue, paper.doi]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-            <p style={{ margin: "6px 0", fontSize: 12 }}>
-              <span style={{ color: "var(--rk-info)" }}>{paper.source}</span>
-              {" · "}
-              {strings.literature.completeness}:{" "}
-              {Math.round(paper.metadata_completeness * 100)}%
-            </p>
-            <button
-              type="button"
-              disabled={!project || savingId === paper.source_id}
-              onClick={() => handleSave(paper)}
-              style={secondaryButton}
-            >
-              {strings.literature.save}
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {project && (
-        <PapersPanel strings={strings} papers={papers} />
+      {searching && (
+        <div style={{ maxWidth: 480 }}>
+          <div className="rk-skeleton" style={{ marginBottom: 8 }} />
+          <div className="rk-skeleton" style={{ width: "70%" }} />
+        </div>
       )}
+
+      {!searching && results.length > 0 && (
+        <ul className="rk-list" style={{ marginBottom: 32 }}>
+          {results.map((paper) => (
+            <li key={`${paper.source}:${paper.source_id}`} className="rk-list-row">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+                <div style={{ minWidth: 0 }}>
+                  <span className="rk-row-title">{paper.title}</span>
+                  <span className="rk-row-meta">
+                    {[paper.authors.join(", "), paper.year, paper.venue]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                  {paper.doi && <span className="rk-row-meta rk-mono">{paper.doi}</span>}
+                </div>
+                <div style={{ flex: "0 0 auto", display: "grid", gap: 8, justifyItems: "end" }}>
+                  <span className="rk-badge rk-badge-info">{paper.source}</span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div
+                      className="rk-meter"
+                      role="meter"
+                      aria-valuenow={Math.round(paper.metadata_completeness * 100)}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                    >
+                      <div
+                        className="rk-meter-fill"
+                        style={{ width: `${paper.metadata_completeness * 100}%` }}
+                      />
+                    </div>
+                    <span className="rk-meta">
+                      {Math.round(paper.metadata_completeness * 100)}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="rk-btn"
+                    disabled={!project || savingId === paper.source_id}
+                    onClick={() => handleSave(paper)}
+                  >
+                    {strings.literature.save}
+                  </button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {project && <PapersPanel strings={strings} papers={papers} />}
     </section>
   );
 }
-
-const primaryButton: React.CSSProperties = {
-  padding: "8px 16px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "none",
-  background: "var(--rk-primary)",
-  color: "#fff",
-  cursor: "pointer",
-  font: "inherit",
-};
-
-const secondaryButton: React.CSSProperties = {
-  padding: "6px 12px",
-  borderRadius: "var(--rk-radius-control)",
-  border: "1px solid var(--rk-border)",
-  background: "var(--rk-surface-muted)",
-  color: "var(--rk-text)",
-  cursor: "pointer",
-  font: "inherit",
-};

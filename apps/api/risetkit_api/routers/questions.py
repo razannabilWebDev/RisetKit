@@ -54,10 +54,11 @@ def ask_question(
 def provider_info() -> ProviderOut:
     """Return non-secret provider metadata for the UI. No keys are exposed."""
     settings = get_settings()
+    is_demo = settings.llm_provider == "demo"
     return ProviderOut(
-        configured=bool(settings.llm_api_key),
+        configured=is_demo or bool(settings.llm_api_key),
         provider=settings.llm_provider,
-        model=settings.llm_model,
+        model=settings.llm_model or ("demo" if is_demo else ""),
         base_url=settings.llm_base_url or None,
         timeout_seconds=30,
     )

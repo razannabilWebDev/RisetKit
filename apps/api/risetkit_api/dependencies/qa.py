@@ -13,6 +13,7 @@ from risetkit_agent import EvidenceGroundedQA
 from risetkit_core.application import QAService
 from risetkit_core.config import get_settings
 from risetkit_core.ports.providers import LLMProvider
+from risetkit_providers.demo import DemoProvider
 from risetkit_providers.gemini import GeminiProvider
 from risetkit_providers.openai_compatible import OpenAICompatibleProvider
 from sqlalchemy.orm import Session
@@ -27,6 +28,9 @@ from risetkit_api.repositories import (
 
 def get_provider() -> LLMProvider | None:
     settings = get_settings()
+    if settings.llm_provider == "demo":
+        # Offline demo: no key, no network. Every response is marked as demo.
+        return cast(LLMProvider, DemoProvider())
     key = settings.llm_api_key
     if not key:
         return None
